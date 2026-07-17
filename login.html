@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreshBasket | Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background:#f5f5f5;
+}
+
+.login-container{
+
+    width:400px;
+
+    margin:80px auto;
+
+    background:#fff;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.login-container h2{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    color:#27ae60;
+
+}
+
+.input-box{
+
+    margin-bottom:20px;
+
+}
+
+.input-box label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+.login-btn{
+
+    width:100%;
+
+    padding:14px;
+
+    background:#27ae60;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    background:#1f8d4d;
+
+}
+
+.extra{
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+.extra a{
+
+    color:#27ae60;
+
+    text-decoration:none;
+
+}
+
+.extra a:hover{
+
+    text-decoration:underline;
+
+}
+
+@media(max-width:500px){
+
+.login-container{
+
+width:90%;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-basket-shopping"></i>
+
+<h2>FreshBasket</h2>
+
+</div>
+
+</header>
+
+<div class="login-container">
+
+<h2>Login</h2>
+
+<div class="input-box">
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter your Email">
+
+</div>
+
+<div class="input-box">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter your Password">
+
+</div>
+
+<button
+class="login-btn"
+onclick="login()">
+
+Login
+
+</button>
+
+<div class="extra">
+
+<p>
+
+Don't have an account?
+
+<a href="#">Register</a>
+
+</p>
+
+<br>
+
+<a href="index.html">
+
+← Back to Home
+
+</a>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

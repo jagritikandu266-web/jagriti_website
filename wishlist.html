@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreshBasket | Wishlist</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-basket-shopping"></i>
+
+<h2>FreshBasket</h2>
+
+</div>
+
+
+<div class="icons">
+
+<a href="index.html" class="icon">
+
+<i class="fa-solid fa-house"></i>
+
+<span>Home</span>
+
+</a>
+
+
+<a href="cart.html" class="icon">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<span>Cart</span>
+
+</a>
+
+
+<a href="wishlist.html" class="icon">
+
+<i class="fa-solid fa-heart"></i>
+
+<span>Wishlist</span>
+
+</a>
+
+</div>
+
+</header>
+
+
+<!-- WISHLIST -->
+
+<section class="products">
+
+<h2>❤️ My Wishlist</h2>
+
+
+<div class="product-grid" id="wishlistItems">
+
+</div>
+
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+
+© 2026 FreshBasket | All Rights Reserved
+
+</p>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+
+// Display Wishlist Products
+
+function displayWishlist(){
+
+let wishlistContainer=document.getElementById("wishlistItems");
+
+
+let wishlist=JSON.parse(localStorage.getItem("wishlist")) || [];
+
+
+if(wishlist.length===0){
+
+wishlistContainer.innerHTML=`
+
+<h2 style="text-align:center;width:100%;">
+
+Your Wishlist is Empty
+
+</h2>
+
+`;
+
+return;
+
+}
+
+
+wishlistContainer.innerHTML="";
+
+
+wishlist.forEach(product=>{
+
+
+wishlistContainer.innerHTML += `
+
+
+<div class="product-card">
+
+
+<img src="${product.image}" alt="${product.name}">
+
+
+<h3>${product.name}</h3>
+
+
+<h4>₹${product.price}</h4>
+
+
+<button onclick="addToCart(${product.id})">
+
+Add To Cart
+
+</button>
+
+
+<button onclick="removeWishlist(${product.id})">
+
+Remove
+
+</button>
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+// Remove Wishlist Item
+
+function removeWishlist(id){
+
+
+let wishlist=JSON.parse(localStorage.getItem("wishlist")) || [];
+
+
+wishlist = wishlist.filter(item=>item.id !== id);
+
+
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+
+displayWishlist();
+
+
+}
+
+
+
+window.onload=function(){
+
+displayWishlist();
+
+updateCartCount();
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
